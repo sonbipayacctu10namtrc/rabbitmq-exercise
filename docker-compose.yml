@@ -1,0 +1,11 @@
+services:
+  rabbit:
+    image: rabbitmq:4-management
+    container_name: rabbit
+    hostname: rabbit # giữ cố định để dữ liệu còn sau khi restart
+    ports:
+      - "127.0.0.1:5672:5672"   # AMQP
+      - "127.0.0.1:15672:15672" # Web UI: http://localhost:15672
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
